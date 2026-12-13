@@ -256,7 +256,7 @@ jobs:
               'Drivers\CsAudioIntcsof\csaudiointcsof.inf',
               'Drivers\CsAudioIntcsof\CsAudioIntcsof.sys',
               'Drivers\CsAudioIntcsof\csaudiointcsof.cat',
-              'Drivers\CsAudioIntcsof\sof-adl-n.ri',
+              'Drivers\CsAudioIntcsof\sof-jsl.ri',
               'Drivers\rt5682\rt5682.inf',
               'Drivers\rt5682\rt5682.sys',
               'Drivers\rt5682\rt5682.cat',

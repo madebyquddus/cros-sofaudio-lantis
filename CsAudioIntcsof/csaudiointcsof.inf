@@ -12,7 +12,7 @@ PnpLockDown = 1
 
 [SourceDisksFiles]
 csaudiointcsof.sys=222
-sof-adl-n.ri=222
+sof-jsl.ri=222
 
 [SignatureAttributes]
 csaudiointcsof.sys=SignatureAttributes.DRM
@@ -27,14 +27,14 @@ PETrust=true
 %MfgName%=CSAUDIOINTCSOF,NT$ARCH$
 
 [CSAUDIOINTCSOF.NT$ARCH$]
-%CSAUDIOINTCSOF.DeviceDesc%=CSAUDIOINTCSOF_Inst, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_54C8 ; Intel Alder Lake-N
+%CSAUDIOINTCSOF.DeviceDesc%=CSAUDIOINTCSOF_Inst, CSAUDIO\ADSP&CTLR_VEN_8086&CTLR_DEV_4DC8 ; Intel Jasper Lake (lantis)
 
 [DestinationDirs]
 CSAUDIOINTCSOF_Inst.CopyList=12
 
 [CSAUDIOINTCSOF_Inst.CopyList]
 csaudiointcsof.sys
-sof-adl-n.ri
+sof-jsl.ri
 
 [CSAUDIOINTCSOF_Inst.AddReg]
 HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"

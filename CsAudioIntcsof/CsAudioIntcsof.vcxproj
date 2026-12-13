@@ -134,7 +134,7 @@
     </Inf>
   </ItemGroup>
   <ItemGroup>
-    <None Include="sof-adl-n.ri">
+    <None Include="sof-jsl.ri">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

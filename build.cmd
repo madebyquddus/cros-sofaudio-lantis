@@ -7,7 +7,7 @@ set "PSModulePath="
 
 :: Builds, catalogs and test-signs the pujjoteen driver set:
 ::   SklHdaudBus     Intel HDA / audio DSP bus      PCI\VEN_8086&DEV_54C8
-::   CsAudioIntcsof  SOF DSP driver + sof-adl-n.ri  CSAUDIO\ADSP&...&CTLR_DEV_54C8
+::   CsAudioIntcsof  SOF DSP driver + sof-jsl.ri  CSAUDIO\ADSP&...&CTLR_DEV_54C8
 ::   rt5682          ALC5682I-VD headset codec      ACPI\10EC5682
 ::   rt5682s         ALC5682I-VS headset codec      ACPI\RTL5682
 ::   max98357a       MAX98360A speaker amp          ACPI\MX98360A
@@ -83,8 +83,8 @@ if errorlevel 1 (
 )
 
 :: The DSP driver package carries the Intel-signed SOF firmware.
-copy /y "%ROOT_DIR%CsAudioIntcsof\sof-adl-n.ri" "%OUT_DIR%\CsAudioIntcsof\" >nul || (
-    echo [ERROR] Could not copy sof-adl-n.ri into the CsAudioIntcsof package.
+copy /y "%ROOT_DIR%CsAudioIntcsof\sof-jsl.ri" "%OUT_DIR%\CsAudioIntcsof\" >nul || (
+    echo [ERROR] Could not copy sof-jsl.ri into the CsAudioIntcsof package.
     set "BUILD_RESULT=1"
     goto :BuildDone
 )

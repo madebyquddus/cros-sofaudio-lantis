@@ -45,7 +45,7 @@ extern "C" NTKERNELAPI PHYSICAL_ADDRESS MmGetPhysicalAddress(_In_ PVOID BaseAddr
 #define SOF_POOLTAG                 'BfoS'
 #define SOF_REG_ROOT                L"\\Registry\\Machine\\SOFTWARE\\CrosSofAudio"
 #define SOF_REG_LOG                 L"\\Registry\\Machine\\SOFTWARE\\CrosSofAudio\\DspBoot"
-#define SOF_FW_PATH_ADLN            L"\\SystemRoot\\System32\\drivers\\sof-adl-n.ri"
+#define SOF_FW_PATH_ADLN            L"\\SystemRoot\\System32\\drivers\\sof-jsl.ri"
 #define SOF_MAX_FW_SIZE             (4 * 1024 * 1024)
 #define SOF_BDL_CHUNK               4096
 #define SOF_BDL_MAX_ENTRIES         256     /* bus allocates a 4 KiB BDL = 256 entries */
@@ -353,8 +353,8 @@ static int SofFillBdl(_In_ PVOID bdlBuf, _In_ PVOID buffer, _In_ ULONG size)
 BOOLEAN CCsAudioSofHW::sof_is_supported_platform()
 {
     switch (m_BusInterface.CtlrDevId) {
-    case 0x54C8:    /* Alder Lake-N (pujjoteen). The pipelines in
-                     * sof_*_pipeline.h are built for this board only. */
+    case 0x4DC8:    /* Jasper Lake (lantis). cAVS 2.0 DSP, boots sof-jsl.ri.
+                     * Milestone 1: confirm FW_READY; pipelines adapted after. */
         return TRUE;
     default:
         return FALSE;
@@ -403,7 +403,7 @@ NTSTATUS CCsAudioSofHW::sof_boot_dsp()
     SofLogString(L"Result", L"running");
 
     if (!sof_is_supported_platform()) {
-        SofLogString(L"Result", L"skipped: controller is not Alder Lake-N (54C8)");
+        SofLogString(L"Result", L"skipped: controller is not Jasper Lake (4DC8)");
         sof_log_stage(SofStageSkipped, STATUS_NOT_SUPPORTED);
         return STATUS_NOT_SUPPORTED;
     }
@@ -430,7 +430,7 @@ NTSTATUS CCsAudioSofHW::sof_boot_dsp()
     sof_log_stage(SofStageLoadFile, STATUS_PENDING);
     status = SofLoadFile(SOF_FW_PATH_ADLN, &fwFile, &fwFileSize);
     if (!NT_SUCCESS(status)) {
-        SofLogString(L"Result", L"failed: cannot read System32\\drivers\\sof-adl-n.ri");
+        SofLogString(L"Result", L"failed: cannot read System32\\drivers\\sof-jsl.ri");
         sof_log_stage(SofStageLoadFile, status);
         goto cleanup;
     }
@@ -446,7 +446,7 @@ NTSTATUS CCsAudioSofHW::sof_boot_dsp()
         }
         if (payloadOffset >= fwFileSize) {
             status = STATUS_INVALID_IMAGE_FORMAT;
-            SofLogString(L"Result", L"failed: bad extended manifest in sof-adl-n.ri");
+            SofLogString(L"Result", L"failed: bad extended manifest in sof-jsl.ri");
             sof_log_stage(SofStageLoadFile, status);
             goto cleanup;
         }
